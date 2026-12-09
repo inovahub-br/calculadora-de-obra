@@ -53,6 +53,38 @@ input:focus,select:focus,button:focus-visible{outline:4px solid rgba(242,107,15,
 </style>
 </head>
 <body>
+ <div id="bloqueio-inova" style="position:fixed;inset:0;background:#111;color:#fff;display:flex;align-items:center;justify-content:center;padding:20px;z-index:9999;font-family:sans-serif;">
+  <div style="background:#1e1e1e;padding:24px;border-radius:12px;max-width:340px;width:100%;text-align:center;">
+    <h2 style="margin:0 0 8px;">Inova Hub</h2>
+    <p style="margin:0 0 16px;font-size:14px;">Digite o código de acesso para usar a calculadora.</p>
+    <input id="campo-codigo-inova" type="text" placeholder="Código de acesso" style="width:100%;padding:10px;border-radius:8px;border:none;margin-bottom:12px;box-sizing:border-box;">
+    <button id="btn-codigo-inova" type="button" style="width:100%;padding:12px;border-radius:8px;border:none;background:#16a34a;color:#fff;font-weight:bold;">Liberar acesso</button>
+    <p id="erro-codigo-inova" style="color:#f87171;font-size:13px;margin:10px 0 0;display:none;">Código inválido.</p>
+  </div>
+</div>
+<script>
+(function () {
+  var CODIGO_CORRETO = "INOVA2026";
+  var CHAVE_SALVA = "inova_hub_liberado_v1";
+  var tela = document.getElementById("bloqueio-inova");
+  var input = document.getElementById("campo-codigo-inova");
+  var btn = document.getElementById("btn-codigo-inova");
+  var erro = document.getElementById("erro-codigo-inova");
+
+  if (localStorage.getItem(CHAVE_SALVA) === "ok") {
+    tela.style.display = "none";
+  }
+
+  btn.addEventListener("click", function () {
+    if (input.value.trim() === CODIGO_CORRETO) {
+      localStorage.setItem(CHAVE_SALVA, "ok");
+      tela.style.display = "none";
+    } else {
+      erro.style.display = "block";
+    }
+  });
+})();
+</script> 
 <header>
   <h1>Orçamento de Obra</h1>
   <p>Calcule, confira e envie para o cliente</p>
